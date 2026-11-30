@@ -160,8 +160,44 @@
       <div><b>Kontakt</b><p>ul. Nadwiślańska, Kraków<br>kontakt@tuftingspot.pl<br>+48 000 000 000<br>Instagram: @tufting.spot</p></div>
       <div><b>Informacja</b><p>Strona jest projektem edukacyjnym i demonstracją – oferta ma charakter przykładowy. Po wyrażeniu zgody mierzymy ruch narzędziami Google Analytics 4, Meta Pixel i Microsoft Clarity.</p></div>
     </div></div>
+    <button type="button" onclick="if (window.Cookiebot) { Cookiebot.renew(); }">Ustawienia prywatności</button>
   </footer>
 
-<script src="script.js" defer></script>
+  <script src="script.js" defer></script>
+  <script>
+    window.addEventListener('CookiebotOnConsentReady', function () {
+      if (!window.Cookiebot || !window.Cookiebot.consent) return;
+
+      const currentConsent = {
+        preferences: Boolean(window.Cookiebot.consent.preferences),
+        statistics: Boolean(window.Cookiebot.consent.statistics),
+        marketing: Boolean(window.Cookiebot.consent.marketing)
+      };
+
+      const storageKey = 'cb_previous_consent_state';
+      const savedRaw = sessionStorage.getItem(storageKey);
+
+      if (savedRaw) {
+        try {
+          const previousConsent = JSON.parse(savedRaw);
+          const wasRevoked =
+            (previousConsent.preferences && !currentConsent.preferences) ||
+            (previousConsent.statistics && !currentConsent.statistics) ||
+            (previousConsent.marketing && !currentConsent.marketing);
+
+          sessionStorage.setItem(storageKey, JSON.stringify(currentConsent));
+
+          if (wasRevoked) {
+            window.location.reload();
+            return;
+          }
+        } catch (e) {
+          sessionStorage.setItem(storageKey, JSON.stringify(currentConsent));
+        }
+      } else {
+        sessionStorage.setItem(storageKey, JSON.stringify(currentConsent));
+      }
+    });
+  </script>
 </body>
 </html>
