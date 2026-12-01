@@ -133,3 +133,8 @@ footer .logo span{color:#fff}
 html, body {max-width: 100%;overflow-x: hidden;margin:0;padding:0;}
 img, svg, figure {max-width:100%;height:auto;display:block;}
 .wrap, .hg, .g4, .g3, .fg {min-width:0;}
+
+.foot {padding-bottom: 18px;}
+.foot-bottom {margin-top: 70px;padding-top: 12px;border-top: 1px solid rgba(255, 255, 255, 0.12);display: flex;justify-content: space-between;align-items: center;flex-wrap: wrap;gap: 12px;font-size: 13px;color: rgba(255, 255, 255, 0.7);}
+.privacy-link {background: none;border: none;padding: 0;font-family: inherit;font-size: 13px;color: rgba(255, 255, 255, 0.85);text-decoration: underline;text-underline-offset: 4px;cursor: pointer;transition: color 0.2s ease;}
+.privacy-link:hover {color: #ffffff;}
